@@ -1,0 +1,465 @@
+<style>
+  :host {
+    --green-primary: #22c55e;
+    --blue-primary: #3b82f6;
+    --red-primary: #ef4444;
+    --gray-900: #111827;
+    --gray-700: #374151;
+    --gray-400: #d1d5db;
+    --gray-100: #f3f4f6;
+
+    font-family: "Arial", sans-serif;
+    box-sizing: border-box;
+  }
+
+  main {
+    width: 100%;
+    min-height: 100vh;
+    padding: 1rem;
+    background-color: var(--gray-100);
+  }
+
+  .form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: white;
+    border: 2px solid var(--gray-400);
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .form-section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-section-header {
+    background-color: var(--green-primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .header-content {
+    padding: 1rem 1.5rem;
+    background: white;
+    border-bottom: 1px solid var(--gray-400);
+  }
+
+  .header-button {
+    background-color: var(--green-primary);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .header-button:hover:not(:disabled) {
+    background-color: #16a34a;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .header-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .form-section-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .question-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .question-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: bold;
+    color: var(--gray-900);
+    font-size: 0.95rem;
+  }
+
+  .delete-button {
+    background-color: var(--red-primary);
+    color: white;
+    border: none;
+    padding: 0.3rem 0.7rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: auto;
+  }
+
+  .delete-button:hover {
+    background-color: #dc2626;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .delete-button:active {
+    transform: scale(0.95);
+  }
+
+  .options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-left: 1.5rem;
+  }
+
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+  }
+
+  .radio-option:hover {
+    background-color: var(--gray-100);
+  }
+
+  .radio-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: var(--green-primary);
+  }
+
+  .radio-option label {
+    cursor: pointer;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--gray-700);
+  }
+
+  .message {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .error-message {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+
+  .success-message {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+
+  .buttons-container {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-400);
+  }
+
+  .btn {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    min-width: 100px;
+  }
+
+  .btn-reset {
+    background-color: var(--red-primary);
+    color: white;
+  }
+
+  .btn-reset:hover:not(:disabled) {
+    background-color: #dc2626;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* Modal Styles */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .modal-content {
+    background: white;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .modal-header {
+    background-color: var(--green-primary);
+    color: white;
+    padding: 1rem 1.5rem;
+    font-weight: bold;
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .modal-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .answer-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .answer-label {
+    font-weight: bold;
+    color: var(--gray-900);
+    font-size: 0.9rem;
+  }
+
+  .answer-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--gray-400);
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
+
+  .answer-input:focus {
+    outline: none;
+    border-color: var(--blue-primary);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+  }
+
+  .answer-input::placeholder {
+    color: #d4a574;
+  }
+
+  .modal-footer {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    padding: 1.5rem;
+    border-top: 1px solid var(--gray-400);
+    background: white;
+  }
+
+  .btn-submit {
+    background-color: var(--blue-primary);
+    color: white;
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    background-color: #2563eb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .btn-close {
+    background-color: var(--red-primary);
+    color: white;
+  }
+
+  .btn-close:hover:not(:disabled) {
+    background-color: #dc2626;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+</style>
+
+<main>
+  <div class="form-container">
+    <!-- IT-08-1 Section -->
+    <div class="form-section">
+      <div class="form-section-header">IT-08-1</div>
+      <div class="header-content">
+        <button class="header-button" (click)="addExam()" [disabled]="loading || !apiConnected">
+          {{ loading ? 'กำลังบันทึก...' : 'เพิ่มข้อสอบ' }}
+        </button>
+      </div>
+      <div class="form-section-content">
+        <div *ngIf="error" class="message error-message">
+          <a href="https://github.com/BlackJadeSevenFour/DotNetCore-Api-be-exam" target="_blank" style="color: inherit; text-decoration: underline; cursor: pointer;">
+            {{ error }}
+          </a>
+        </div>
+
+        <div *ngIf="success" class="message success-message">
+          {{ success }}
+        </div>
+
+        <div *ngIf="loading && questions.length === 0" class="message">
+          กำลังโหลดข้อสอบ...
+        </div>
+
+        <div class="question-group" *ngFor="let question of questions">
+          <div class="question-title">
+            {{ question.title }}
+            <button class="delete-button" (click)="deleteQuestion(question.id)">
+              ลบ
+            </button>
+          </div>
+          <div class="options-container">
+            <div class="radio-option" *ngFor="let option of question.options">
+              <input 
+                type="radio" 
+                [id]="'q' + question.id + 'o' + option.id"
+                [name]="'question-' + question.id"
+                [checked]="option.selected"
+                (change)="selectOption(question, option)"
+              >
+              <label [for]="'q' + question.id + 'o' + option.id">
+                {{ option.label }}
+              </label>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+
+  <!-- IT-08-2 Modal -->
+  <div *ngIf="showIT082Modal" class="modal-overlay" (click)="closeIT082Modal()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      <div class="modal-header">IT-08-2</div>
+      <div class="modal-body">
+        <div *ngIf="success" class="message success-message">
+          {{ success }}
+        </div>
+
+        <div *ngIf="error" class="message error-message">
+          <a href="https://github.com/BlackJadeSevenFour/DotNetCore-Api-be-exam" target="_blank" style="color: inherit; text-decoration: underline; cursor: pointer;">
+            {{ error }}
+          </a>
+        </div>
+
+        <div class="answer-group">
+          <label class="answer-label">คำถาม:</label>
+          <input 
+            type="text" 
+            class="answer-input"
+            [(ngModel)]="answers.answer1" 
+            placeholder="กรอกคำถาม"
+          >
+        </div>
+
+        <div class="answer-group">
+          <label class="answer-label">ตัวเลือก 1:</label>
+          <input 
+            type="text" 
+            class="answer-input"
+            [(ngModel)]="answers.answer2"
+            placeholder="กรอกตัวเลือกที่ 1"
+          >
+        </div>
+
+        <div class="answer-group">
+          <label class="answer-label">ตัวเลือก 2:</label>
+          <input 
+            type="text" 
+            class="answer-input"
+            [(ngModel)]="answers.answer3"
+            placeholder="กรอกตัวเลือกที่ 2"
+          >
+        </div>
+
+        <div class="answer-group">
+          <label class="answer-label">ตัวเลือก 3:</label>
+          <input 
+            type="text" 
+            class="answer-input"
+            [(ngModel)]="answers.answer4"
+            placeholder="กรอกตัวเลือกที่ 3"
+          >
+        </div>
+
+        <div class="answer-group">
+          <label class="answer-label">ตัวเลือก 4:</label>
+          <input 
+            type="text" 
+            class="answer-input"
+            [(ngModel)]="answers.answer5"
+            placeholder="กรอกตัวเลือกที่ 4"
+          >
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-submit" (click)="submitIT082()" [disabled]="loading">
+          {{ loading ? 'กำลังบันทึก...' : 'ยืนยัน' }}
+        </button>
+        <button class="btn btn-close" (click)="closeIT082Modal()" [disabled]="loading">
+          ยกเลิก
+        </button>
+      </div>
+    </div>
+  </div>
+</main>
